@@ -26,7 +26,7 @@ To start, it is important to know that this R package and of its components are 
 
 ## General Intended Git(Hub) Workflow
 
-All updates to the reposo should be done using `git commit`, preferably with the following predefined pre-commit Git hook.
+All updates to the repository should be done using `git commit` (or RStudio) and not the GitHub website, since local commands allow the use of the following predefined pre-commit Git hook.
 
 This repository provides automated semantic versioning and R documentation updates by using a pre-commit Git hook. When using `git commit`, a script will be run to increase the version number, update the date and R documentation. To set this up, run this command when working locally in the repository:
 
