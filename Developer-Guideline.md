@@ -44,7 +44,7 @@ git commit -am "test commit"
 # >>  
 # >>  Updating semantic versioning and date...
 # >>  - latest tag is 'v1.8.1', with 26 previous commits
-# >>  - testpkg pkg version set to 1.8.1.9027
+# >>  - AMR pkg version set to 1.8.1.9027
 # >>  - updated DESCRIPTION
 # >>  - updated NEWS.md
 # >>  
