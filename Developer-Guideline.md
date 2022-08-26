@@ -1,30 +1,10 @@
 Welcome to the Developer Guideline of the `AMR` R package. This guideline explains about repository workflows and updates of package elements.
 
-##### Copyright
+**Copyright**
 
-To start, it is important to know that this R package and of its components are licensed under the [GNU General Public License (GPL) v2.0](https://github.com/msberends/AMR/blob/main/LICENSE). In a nutshell, this means that this package:
+To start, it is important to know that this R package and of its components are licensed under the [GNU General Public License (GPL) v2.0](https://github.com/msberends/AMR/blob/main/LICENSE). This demands that modifications **must be released under the same license** when distributing the package, and that changes made to the code **must be documented** (using [`NEWS.md`](https://github.com/msberends/AMR/blob/main/NEWS.md)).
 
-- May be used for commercial purposes
-
-- May be used for private purposes
-
-- May **not** be used for patent purposes
-
-- May be modified, although:
-
-  - Modifications **must** be released under the same license when distributing the package
-  - Changes made to the code **must** be documented
-
-- May be distributed, although:
-
-  - Source code **must** be made available when the package is distributed
-  - A copy of the license and copyright notice **must** be included with the package.
-
-- Comes with a LIMITATION of liability
-
-- Comes with NO warranty
-
-## Start: General Intended Git(Hub) Workflow
+## Start: General Git(Hub) Workflow
 
 This repository uses Git hooks to support automated generation of R documentation, automated semantic software versioning, and automated export of our data sets for other software (MS Excel, SPSS, SAS, Stata, Apache Parquet, Apache Feather).
 
