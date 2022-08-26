@@ -1,6 +1,6 @@
 Welcome to the Developer Guideline of the `AMR` R package. This guideline explains about repository workflows and updates of package elements.
 
-## Copyright
+##### Copyright
 
 To start, it is important to know that this R package and of its components are licensed under the [GNU General Public License (GPL) v2.0](https://github.com/msberends/AMR/blob/main/LICENSE). In a nutshell, this means that this package:
 
@@ -24,11 +24,13 @@ To start, it is important to know that this R package and of its components are 
 
 - Comes with NO warranty
 
-## General Intended Git(Hub) Workflow
+## Start: General Intended Git(Hub) Workflow
+
+### Pre-commit Git hook
 
 All updates to the repository should be done using `git commit` (or RStudio) and not the GitHub website, since local commands allow the use of the following predefined pre-commit Git hook.
 
-This repository provides automated semantic versioning and R documentation updates by using a pre-commit Git hook. When using `git commit`, a script will be run to increase the version number, update the date and R documentation. To set this up, run this command when working locally in the repository:
+This repository provides automated semantic versioning and R documentation updates by using a pre-commit Git hook. When using `git commit`, a script will be run to increase the version number, update the date and R documentation. **Note:** This only works on Unix systems, such as macOS and Linux. To set this up, run this command when working locally in the repository:
 
 ```bash
 git config --local core.hooksPath ".github/prehooks"
@@ -51,6 +53,16 @@ git commit -am "test commit"
 # [main 300b93e] test commit
 #  3 files changed, 3 insertions(+), 4 deletions(-)
 ```
+
+### Git LFS
+
+Furthermore, the large export files in `data-raw/` are too large for GitHub (which allows a maximum file size of 100 MB). The export files for SPSS, SAS and Stata are pushed to this git repo using [Git LFS (Large File Storage)](https://git-lfs.github.com/). This requires the `git-lfs` software to be installed alongside `git`. For Debian/Ubuntu systems, this can be installed using:
+
+```shell
+sudo apt install git-lfs
+```
+
+Otherwise, find the [latest release here](https://github.com/git-lfs/git-lfs/releases/latest).
 
 ### Website Generation
 
