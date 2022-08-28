@@ -36,24 +36,6 @@ git commit -am "test commit"
 #  3 files changed, 3 insertions(+), 4 deletions(-)
 ```
 
-### Git LFS
-
-For the automated export of our data sets for other software, [Git LFS (Large File Storage)](https://git-lfs.github.com/) is required since the files exceed the maximum file size of GitHub of 100 MB. This requires you to have the `git-lfs` software installed alongside `git`. 
-
-For Debian/Ubuntu systems, this can be installed using:
-
-```shell
-sudo apt install git-lfs
-```
-
-For macOS, using Homebrew for installation:
-
-```shell
-brew install git-lfs
-```
-
-Otherwise, find the [latest release here](https://github.com/git-lfs/git-lfs/releases/latest).
-
 ### GitHub Actions: website generation
 
 The website (https://msberends.github.io/AMR) will be generated automatically if changes are pushed to the `main` branch. This is done using GitHub Actions, and the workflow file can be found here: [`.github/workflows/website.yaml`](https://github.com/msberends/AMR/blob/main/.github/workflows/website.yaml). The website generation will be done in the latest Ubuntu LTS version and the current release version of R.
