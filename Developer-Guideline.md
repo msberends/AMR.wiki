@@ -55,6 +55,12 @@ This repository contains three GitHub Actions workflow files, each for a differe
 
 ## Updating the AMR Package
 
+### Add or update a language
+
+Please read the separate Wiki page [Add or Update a Language for Translation](https://github.com/msberends/AMR/wiki/Add-or-Update-a-Language-for-Translation).
+
+This process is also covered when committing a change, since [`data-raw/_pre_commit_hook.R`](https://github.com/msberends/AMR/blob/main/data-raw/_pre_commit_hook.R) contains the full workflow to update language files.
+
 ### Update EUCAST/CLSI Guidelines
 
 ### Update the Microbial Taxonomy
