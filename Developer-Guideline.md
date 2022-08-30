@@ -42,7 +42,7 @@ The website (https://msberends.github.io/AMR) will be generated automatically if
 
 ### GitHub Actions: all workflow files
 
-This repository contains three GitHub Actions workflow files, each for a different purpose:
+This repository contains five GitHub Actions workflow files, each for a different purpose:
 
 | File                                                                                          | Runs when                                                                        | Runs on                                                                                                                          | Goal                                                                 |
 |-----------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------|
