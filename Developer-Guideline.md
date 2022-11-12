@@ -1,10 +1,27 @@
+# `AMR` package Developer Guideline
+
+Welcome to the Developer Guideline of the `AMR` R package. This guideline explains about repository workflows and updates of package elements.
+
+**Contents**
+* [Introduction](#introduction)
+  * [General Git(Hub) Workflow](#general-github-workflow)
+  * [GitHub Actions: website generation](#github-actions-website-generation)
+  * [GitHub Actions: all workflow files](#github-actions-all-workflow-files)
+* [Updating the AMR package](#updating-the-amr-package)
+  * [Add or update a language](#add-or-update-a-language)
+  * [Update EUCAST/CLSI guidelines](#update-eucastclsi-guidelines)
+  * [Update the microbial taxonomy](#update-the-microbial-taxonomy)
+  * [Update the antimicrobial agents](#update-the-antimicrobial-agents)
+
+# Introduction
+
 Welcome to the Developer Guideline of the `AMR` R package. This guideline explains about repository workflows and updates of package elements.
 
 **Copyright**
 
 To start, it is important to know that this R package and of its components are licensed under the [GNU General Public License (GPL) v2.0](https://github.com/msberends/AMR/blob/main/LICENSE). This demands that modifications **must be released under the same license** when distributing the package, and that changes made to the code **must be documented** (using [`NEWS.md`](https://github.com/msberends/AMR/blob/main/NEWS.md)).
 
-## Start: General Git(Hub) Workflow
+## General Git(Hub) Workflow
 
 This repository uses Git hooks to support automated generation of R documentation, automated semantic software versioning, and automated export of our data sets for other software (MS Excel, SPSS, SAS, Stata, Apache Parquet, Apache Feather).
 
@@ -36,7 +53,7 @@ git commit -am "test commit"
 #  3 files changed, 3 insertions(+), 4 deletions(-)
 ```
 
-### GitHub Actions: website generation
+## GitHub Actions: website generation
 
 The website (https://msberends.github.io/AMR) will be generated automatically if changes are pushed to the `main` branch. This is done using GitHub Actions, and the workflow file can be found here: [`.github/workflows/website.yaml`](https://github.com/msberends/AMR/blob/main/.github/workflows/website.yaml). The website generation will be done in the latest Ubuntu LTS version and the current release version of R. 
 
@@ -46,7 +63,7 @@ Since a GitHub Action uses `git pull` to retrieve the repo contents, timestamps 
 
 https://github.com/msberends/AMR/blob/d2edcf51adcb1b2e5dbba811dfc76549d10ffbf6/.github/workflows/website.yaml#L47-L54
 
-### GitHub Actions: all workflow files
+## GitHub Actions: all workflow files
 
 This repository contains five GitHub Actions workflow files, each for a different purpose:
 
@@ -59,16 +76,54 @@ This repository contains five GitHub Actions workflow files, each for a differen
 | [`website.yaml`](https://github.com/msberends/AMR/blob/main/.github/workflows/website.yaml)   | After every push to the 'main' branch                                            | Latest Ubuntu (R-release)                                                                                                        | Create website from scratch, with all examples                       |
 
 
-## Updating the AMR Package
+# Updating the AMR Package
 
-### Add or update a language
+## Add or update a language
 
 Please read the separate Wiki page [Add or Update a Language for Translation](https://github.com/msberends/AMR/wiki/Add-or-Update-a-Language-for-Translation).
 
 This process is also covered when committing a change, since [`data-raw/_pre_commit_hook.R`](https://github.com/msberends/AMR/blob/main/data-raw/_pre_commit_hook.R) contains the full workflow to update language files.
 
-### Update EUCAST/CLSI Guidelines
+## Update EUCAST/CLSI Guidelines
 
-### Update the Microbial Taxonomy
+After updating these guidelines, be sure to add the new version numbers to [`R/aa_globals.R`](https://github.com/msberends/AMR/blob/main/R/aa_globals.R).
 
-### Update the Antimicrobial Agents
+### Clinical breakpoints
+The clinical breakpoints from EUCAST and CLSI are stored in the data set `rsi_translation`. To update this data set to include the latest guidelines, follow the instructions in [`data-raw/reproduction_of_rsi_translation.R`](https://github.com/msberends/AMR/blob/main/data-raw/reproduction_of_rsi_translation.R). There is no need to update the documentation manually, all values in the documentation that refer to the `rsi_translation` data set are parametrised (such as the names of included guidelines). Running `devtools::document()` will do fine, though this is also part of [the pre-commit hook](#pre-commit-git-hook).
+
+This script will incorporate the last 10 years of the CLSI and the EUCAST guidelines.
+
+Be sure to do some checks with the original e.g. EUCAST files to check if everything works as expected! For example, run scripts like this:
+
+```r
+test_mics <- as.mic(c(0.256, 0.5, 1, 2, 4, 8, 16, 32, 64))
+
+as.rsi(test_mics, mo = "Escherichia coli", ab = "ciprofloxacin", guideline = "EUCAST")
+as.rsi(test_mics, mo = "Escherichia coli", ab = "ciprofloxacin", guideline = "CLSI")
+
+as.rsi(test_mics, mo = "Pseudomonas aeruginosa", ab = "ciprofloxacin", guideline = "EUCAST")
+as.rsi(test_mics, mo = "Pseudomonas aeruginosa", ab = "ciprofloxacin", guideline = "CLSI")
+
+as.rsi(test_mics, mo = "Streptococcus pneumoniae", ab = "amoxicillin", guideline = "EUCAST")
+as.rsi(test_mics, mo = "Streptococcus pneumoniae", ab = "amoxicillin", guideline = "CLSI")
+```
+
+### Expert rules
+
+Expert rules from EUCAST are only available via their MS Excel and PDF files, we've found no other source in a machine-readable format such as TXT or CSV. The rules must be added manually to [`data-raw/eucast_rules.tsv`](https://github.com/msberends/AMR/blob/main/data-raw/eucast_rules.tsv), although most rules can be copied from an earlier version from that file.
+
+## Update the microbial taxonomy
+
+The microbial taxonomy is stored in the data set `microorganisms`. Updating this data set is almost 100% automated and can be done using the instructions in [`data-raw/reproduction_of_microorganisms.R`](https://github.com/msberends/AMR/blob/main/data-raw/reproduction_of_microorganisms.R).
+
+Downloading data from LPSN requires an account. This is free and easy, and can be done [here](https://sso.dsmz.de/auth/realms/DSMZ/login-actions/registration?client_id=api.lpsn&tab_id=MwrE1YFMC-I) (or alternatively, visit https://lpsn.dsmz.de/downloads and click on Register at the bottom of the form).
+
+There are a lot of unit tests in place to check its integrity after updating, but running a few manual checks never hurts:
+
+```r
+as.mo("E. coli")
+as.mo("eco")
+as.mo("KLEPNE")
+```
+
+## Update the antimicrobial agents
