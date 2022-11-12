@@ -38,13 +38,19 @@ git commit -am "test commit"
 
 ### GitHub Actions: website generation
 
-The website (https://msberends.github.io/AMR) will be generated automatically if changes are pushed to the `main` branch. This is done using GitHub Actions, and the workflow file can be found here: [`.github/workflows/website.yaml`](https://github.com/msberends/AMR/blob/main/.github/workflows/website.yaml). The website generation will be done in the latest Ubuntu LTS version and the current release version of R.
+The website (https://msberends.github.io/AMR) will be generated automatically if changes are pushed to the `main` branch. This is done using GitHub Actions, and the workflow file can be found here: [`.github/workflows/website.yaml`](https://github.com/msberends/AMR/blob/main/.github/workflows/website.yaml). The website generation will be done in the latest Ubuntu LTS version and the current release version of R. 
+
+The website will be stored in the `gh-pages` branch.
+
+Since a GitHub Action uses `git pull` to retrieve the repo contents, timestamps of files will not be preserved. This is a problem, since the ‘data download’ vignette relies on timestamps to let users know when a data set was last updated. For this reason, the following code was added to the GitHub Action workflow file:
+
+https://github.com/msberends/AMR/blob/d2edcf51adcb1b2e5dbba811dfc76549d10ffbf6/.github/workflows/website.yaml#L47-L54
 
 ### GitHub Actions: all workflow files
 
 This repository contains five GitHub Actions workflow files, each for a different purpose:
 
-| File                                                                                          | Runs when                                                                        | Runs on                                                                                                                          | Goal                                                                 |
+| File                                                                                          | Runs when                                                                        | Runs on                                                                                                                          | Purpose                                                                 |
 |-----------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------|
 | [`check.yaml`](https://github.com/msberends/AMR/blob/main/.github/workflows/check.yaml)       | Everyday at 1 AM;<br><br>After every push to any branch                          | Ubuntu 22.04 (R 3.0 to R-devel);<br><br>Latest Windows (R 3.6 to R-devel);<br><br>Latest macOS (R 3.6 to R-devel)                | Run `R CMD check`, including all unit tests                          |
 | [`check-pr.yaml`](https://github.com/msberends/AMR/blob/main/.github/workflows/check-pr.yaml) | In every pull request, including updates (not if author is repo member/owner)    | Ubuntu 22.04 (R-release and R-devel);<br><br>Latest Windows (R-release and R-devel);<br><br>Latest macOS (R-release and R-devel) | Run `R CMD check`, including all unit tests                          |
