@@ -42,7 +42,7 @@ The website (https://msberends.github.io/AMR) will be generated automatically if
 
 The website will be stored in the `gh-pages` branch.
 
-Since a GitHub Action uses `git pull` to retrieve the repo contents, timestamps of files will not be preserved. This is a problem, since the ‘data download’ vignette relies on timestamps to let users know when a data set was last updated. For this reason, the following code was added to the GitHub Action workflow file:
+Since a GitHub Action uses `git pull` to retrieve the repo contents, timestamps of files [will not be preserved](https://git.wiki.kernel.org/index.php/Git_FAQ#Why_isn.27t_Git_preserving_modification_time_on_files.3F). This is a problem, since the ‘Data Set for Download’ vignette (https://msberends.github.io/AMR/articles/datasets.html) relies on timestamps to let users know when a data set was last updated. For this reason, the following code was added to the GitHub Action workflow file:
 
 https://github.com/msberends/AMR/blob/d2edcf51adcb1b2e5dbba811dfc76549d10ffbf6/.github/workflows/website.yaml#L47-L54
 
