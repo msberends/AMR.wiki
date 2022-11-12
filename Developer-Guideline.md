@@ -114,7 +114,7 @@ Expert rules from EUCAST are only available via their MS Excel and PDF files, we
 
 ## Update the microbial taxonomy
 
-The microbial taxonomy is stored in the data set `microorganisms`. Updating this data set is almost 100% automated and can be done using the instructions in [`data-raw/reproduction_of_microorganisms.R`](https://github.com/msberends/AMR/blob/main/data-raw/reproduction_of_microorganisms.R).
+The microbial taxonomy is stored in the data set `microorganisms`. Updating this data set is almost 100% automated and can be done following the instructions in [`data-raw/reproduction_of_microorganisms.R`](https://github.com/msberends/AMR/blob/main/data-raw/reproduction_of_microorganisms.R). Note that it is required to download [the full GBIF data set](https://doi.org/10.15468/39omei), which requires at least 10 GB of RAM to read into R.
 
 Downloading data from LPSN requires an account. This is free and easy, and can be done [here](https://sso.dsmz.de/auth/realms/DSMZ/login-actions/registration?client_id=api.lpsn&tab_id=MwrE1YFMC-I) (or alternatively, visit https://lpsn.dsmz.de/downloads and click on Register at the bottom of the form).
 
@@ -127,3 +127,15 @@ as.mo("KLEPNE")
 ```
 
 ## Update the antimicrobial agents
+
+The package contains two data sets for antimicrobial agents: `antibiotics` and `antivirals`.
+
+### Antibiotics
+
+### Antivirals
+
+The antiviral agents are stored in the data set `antivirals`. To update this data set, follow the instructions in [`data-raw/reproduction_of_antivirals.R`](https://github.com/msberends/AMR/blob/main/data-raw/reproduction_of_antivirals.R). This script is fully automated.
+
+# Other
+
+For any other topic, the [`data-raw`](https://github.com/msberends/AMR/tree/main/data-raw) folder contains all scripts and git history required for any other maintenance task.
