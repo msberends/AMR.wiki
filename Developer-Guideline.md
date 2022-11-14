@@ -15,8 +15,6 @@ Welcome to the Developer Guideline of the `AMR` R package. This guideline explai
 
 # Introduction
 
-Welcome to the Developer Guideline of the `AMR` R package. This guideline explains about repository workflows and updates of package elements.
-
 **Copyright**
 
 To start, it is important to know that this R package and of its components are licensed under the [GNU General Public License (GPL) v2.0](https://github.com/msberends/AMR/blob/main/LICENSE). This demands that modifications **must be released under the same license** when distributing the package, and that changes made to the code **must be documented** (using [`NEWS.md`](https://github.com/msberends/AMR/blob/main/NEWS.md)).
