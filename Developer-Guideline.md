@@ -108,9 +108,17 @@ as.rsi(test_mics, mo = "Streptococcus pneumoniae", ab = "amoxicillin", guideline
 as.rsi(test_mics, mo = "Streptococcus pneumoniae", ab = "amoxicillin", guideline = "CLSI")
 ```
 
-### Expert rules
+### EUCAST Inferred resistance / susceptibility
+
+These rules are inside the Clinical Breakpoints tables from EUCAST and only available via their MS Excel and PDF files, we've found no other source in a machine-readable format such as TXT or CSV. The rules (in the Notes sections of each page/sheet) must be added manually to [`data-raw/eucast_rules.tsv`](https://github.com/msberends/AMR/blob/main/data-raw/eucast_rules.tsv), although most rules can be copied from an earlier version from that file.
+
+### EUCAST Expert rules
 
 Expert rules from EUCAST are only available via their MS Excel and PDF files, we've found no other source in a machine-readable format such as TXT or CSV. The rules must be added manually to [`data-raw/eucast_rules.tsv`](https://github.com/msberends/AMR/blob/main/data-raw/eucast_rules.tsv), although most rules can be copied from an earlier version from that file.
+
+### EUCAST Dosage guidelines
+
+EUCAST Dosage guidelines are stored in the data set `dosage`. Up to 2022, EUCAST only distributes PDF files with their dosing guidelines. Adobe Acrobat is required to transform them to an Excel file. Follow the instructions in [`data-raw/reproduction_of_dosage.R`](https://github.com/msberends/AMR/blob/main/data-raw/reproduction_of_dosage.R) to automatically update the data set.
 
 ## Update the microbial taxonomy
 
