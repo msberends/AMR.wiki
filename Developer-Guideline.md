@@ -4,6 +4,7 @@ Welcome to the Developer Guideline of the `AMR` R package. This guideline explai
 
 **Contents**
 * [Introduction](#introduction)
+  * [Copyright](#copyright)
   * [General Git(Hub) Workflow](#general-github-workflow)
   * [GitHub Actions: website generation](#github-actions-website-generation)
   * [GitHub Actions: all workflow files](#github-actions-all-workflow-files)
@@ -13,11 +14,23 @@ Welcome to the Developer Guideline of the `AMR` R package. This guideline explai
   * [Update the microbial taxonomy](#update-the-microbial-taxonomy)
   * [Update the antimicrobial agents](#update-the-antimicrobial-agents)
 
+
+
 # Introduction
 
-**Copyright**
+## Copyright
 
-To start, it is important to know that this R package and of its components are licensed under the [GNU General Public License (GPL) v2.0](https://github.com/msberends/AMR/blob/main/LICENSE). This demands that modifications **must be released under the same license** when distributing the package, and that changes made to the code **must be documented** (using [`NEWS.md`](https://github.com/msberends/AMR/blob/main/NEWS.md)).
+To start, it is important to know that this R package and all of its components are free, open-source software and licensed under the [GNU General Public License (GPL) v2.0](https://github.com/msberends/AMR/blob/main/LICENSE). Open-source software does not mean that there are no legal constraints. There are actually some profound ones, since GPL-2.0 in a nutshell means that this package:
+
+- May be used for commercial and private purposes, but may **_not_** be used for patent purposes
+
+- May be modified, although (1) modifications **_must_** also be released under the GPL-2.0 license when distributing the package, and (2) changes made to the code **_must_** be documented (using [`NEWS.md`](https://github.com/msberends/AMR/blob/main/NEWS.md))
+
+- May be distributed, although (1) source code **_must_** be made available when the package is distributed, and (2) a copy of the license and copyright notice **_must_** be included with the package
+
+- Comes with a LIMITATION of liability, and with NO warranty
+
+The full legal text is included on this repository [here](https://github.com/msberends/AMR/blob/main/LICENSE).
 
 ## General Git(Hub) Workflow
 
@@ -149,3 +162,5 @@ The antiviral agents are stored in the data set `antivirals`. To update this dat
 # Other
 
 For any other topic, the [`data-raw`](https://github.com/msberends/AMR/tree/main/data-raw) folder contains all scripts and git history required for any other maintenance task.
+
+<a href="https://msberends.github.io/AMR/"><img src="https://msberends.github.io/AMR/AMR_intro.png" align="center"></a>
