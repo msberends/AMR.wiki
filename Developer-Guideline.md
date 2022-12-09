@@ -169,7 +169,7 @@ The [`data-raw`](https://github.com/msberends/AMR/tree/main/data-raw) folder con
 
 ## S3 extensions
 
-The `AMR` package supports extensive S3 support for other package. Read about the S3 object system of R in the free [Advanced R](http://adv-r.had.co.nz/S3.html) book by Hadley Wickham.
+The `AMR` package supports extensive S3 support using self-defined data types, also with support for other packages. Read about the S3 object system of R in the [free *Advanced R* book](http://adv-r.had.co.nz/S3.html) by Hadley Wickham.
 
 In short, S3 allows to add new data types (called a *class*) to a package, to extend on e.g. `character` and `Date`. To add a new class `labnumber` as an extension of `character`, the basis works like this:
 
