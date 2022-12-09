@@ -13,7 +13,9 @@ Welcome to the Developer Guideline of the `AMR` R package. This guideline explai
   * [Update EUCAST/CLSI guidelines](#update-eucastclsi-guidelines)
   * [Update the microbial taxonomy](#update-the-microbial-taxonomy)
   * [Update the antimicrobial agents](#update-the-antimicrobial-agents)
-
+* [Other](#other)
+  * [Reproducibility scripts](reproducibility-scripts)
+  * [S3 extension](s3-extension)
 
 
 # Introduction
@@ -161,6 +163,55 @@ The antiviral agents are stored in the data set `antivirals`. To update this dat
 
 # Other
 
-For any other topic, the [`data-raw`](https://github.com/msberends/AMR/tree/main/data-raw) folder contains all scripts and git history required for any other maintenance task.
+## Reproducibility scripts
+
+The [`data-raw`](https://github.com/msberends/AMR/tree/main/data-raw) folder contains all scripts and git history required for any other maintenance task such as updating data or finding out about package development history.
+
+## S3 extension
+
+The package supports extensive S3 support for other package. Read about the S3 object system of R in the free [Advanced R](http://adv-r.had.co.nz/S3.html) book by Hadley Wickham.
+
+In short, S3 allows to add new data types (called a *class*) to a package, to extend on e.g. `character` and `Date`. To add a new class `labnumber` as an extension of `character`, the basis works like this:
+
+```r
+x <- c(20220001, 20220002, 20220003)
+class(x) <- c("labnumber", "double")
+
+# now print the object:
+print(x)
+#> [1] 20220001 20220002 20220003
+#> attr(,"class")
+#> [1] "labnumber" "double"
+```
+
+Now we add an S3 extension for `print()` to the package:
+
+```r
+#' @export
+print.labnumber <- function(x, ...) {
+  x <- as.character(x)
+  print(paste0("LAB-", substr(x, 1, 4), "-", substr(x, 5, 8)),
+        quote = FALSE)
+}
+```
+
+Which results in:
+
+```r
+print(x)
+#> [1] LAB-2022-0001 LAB-2022-0002 LAB-2022-0003
+```
+
+The `AMR` package contains 6 new classes (data types) using S3 extensions
+
+### User visible classes
+
+### Non-user visible classes
+
+
+
+----
+
+**Badge for sharing anywhere:**
 
 <a href="https://msberends.github.io/AMR/"><img src="https://msberends.github.io/AMR/AMR_intro.png" align="center"></a>
