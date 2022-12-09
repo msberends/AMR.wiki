@@ -15,7 +15,7 @@ Welcome to the Developer Guideline of the `AMR` R package. This guideline explai
   * [Update the antimicrobial agents](#update-the-antimicrobial-agents)
 * [Other](#other)
   * [Reproducibility scripts](reproducibility-scripts)
-  * [S3 extension](s3-extension)
+  * [S3 extensions](s3-extensions)
 
 
 # Introduction
@@ -167,7 +167,7 @@ The antiviral agents are stored in the data set `antivirals`. To update this dat
 
 The [`data-raw`](https://github.com/msberends/AMR/tree/main/data-raw) folder contains all scripts and git history required for any other maintenance task such as updating data or finding out about package development history.
 
-## S3 extension
+## S3 extensions
 
 The package supports extensive S3 support for other package. Read about the S3 object system of R in the free [Advanced R](http://adv-r.had.co.nz/S3.html) book by Hadley Wickham.
 
@@ -202,12 +202,31 @@ print(x)
 #> [1] LAB-2022-0001 LAB-2022-0002 LAB-2022-0003
 ```
 
-The `AMR` package contains 6 new classes (data types) using S3 extensions
-
 ### User visible classes
+
+The `AMR` package contains 6 new classes (data types) using S3 extensions that users can create themselves with an `as.xxx()` function:
+
+| Class  | Created with | Extension of | Full object class               | Purpose                                                                                                                                                    | Defined in file                                                        |
+|---------|--------------|--------------|---------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------|
+| `ab`    | `as.ab()`    | `character`  | `c("ab", "character")`          | Printing of antibiotic and antimycotic codes, ensuring integrity of antimicrobial codes                                                                    | [`R/ab.R`](https://github.com/msberends/AMR/blob/main/R/ab.R)          |
+| `av`    | `as.av()`    | `character`  | `c("av", "character")`          | Printing of antivirals, ensuring integrity of antiviral codes                                                                                              | [`R/av.R`](https://github.com/msberends/AMR/blob/main/R/av.R)          |
+| `disk`  | `as.disk()`  | `integer`    | `c("disk", "integer")`          | Cleaning of disk diffusion values, and printing, assigning, extracting them                                                                                | [`R/disk.R`](https://github.com/msberends/AMR/blob/main/R/disk.R)      |
+| `mic`   | `as.mic()`   | `factor`     | `c("mic", "ordered", "factor")` | Cleaning of MIC values, using mathematical operators with them (over 80 extensions, such as `>`, `mean`, `log2`), and printing, assigning, extracting them | [`R/mic.R`](https://github.com/msberends/AMR/blob/main/R/mic.R)        |
+| `mo`    | `as.mo()`    | `character`  | `c("mo", "character")`          | Cleaning of microbial codes and names, and printing, assigning, extracting them                                                                            | [`R/mo.R`](https://github.com/msberends/AMR/blob/main/R/mo.R)          |
+| `rsi`   | `as.rsi()`   | `factor`     | `c("rsi", "ordered", "factor")` | Cleaning of RSI values, and printing, assigning, extracting them                                                                                           | [`R/rsi.R`](https://github.com/msberends/AMR/blob/main/R/rsi.R)        |
+
 
 ### Non-user visible classes
 
+Additionally, the `AMR` package contains 5 classes that are used internally and do not have an `as.xxx()` function:
+
+| Class                   | Created with                                  | Extension of | Full object class                                                                                                | Purpose                                                                         | Defined in file                                                                                     |
+|-------------------------|-----------------------------------------------|--------------|------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|
+| `ab_selector`           | antibiotic selectors, such as `carbapenems()` | `character`  | `c("ab_selector", "character")`                                                                                  | Selecting/Filtering of antibiotic columns in data                               | [`R/ab_selectors.R`](https://github.com/msberends/AMR/blob/main/R/ab_selectors.R)                   |
+| `ab_selector_any_all`   | N/A                                           | `logical`    | `c("ab_selector_any_all", "logical")`                                                                            | Using `==`, `!=`, `any()` and `all()` on antibiotic selectors                   | [`R/ab_selectors.R`](https://github.com/msberends/AMR/blob/main/R/ab_selectors.R)                   |
+| `bug_drug_combinations` | `bug_drug_combinations()`                     | `data.frame` | At least `c("bug_drug_combinations", "data.frame")` but might inherit other classes, such as `tbl_df` of tibbles | Printing and formatting the result of `bug_drug_combinations()`                 | [`R/bug_drug_combinations.R`](https://github.com/msberends/AMR/blob/main/R/bug_drug_combinations.R) |
+| `custom_eucast_rules`   | `custom_eucast_rules()`                       | `list`       | `c("custom_eucast_rules", "list")`                                                                               | Concatenating and printing custom EUCAST rules                                  | [`R/custom_eucast_rules.R`](https://github.com/msberends/AMR/blob/main/R/custom_eucast_rules.R)     |
+| `custom_mdro_guideline` | `custom_mdro_guideline()`                     | `list`       | `c("custom_mdro_guideline", "list")`                                                                             | Concatenating and printing custom MDRO rules                                    | [`R/mdro.R`](https://github.com/msberends/AMR/blob/main/R/mdro.R)                                   |
 
 
 ----
