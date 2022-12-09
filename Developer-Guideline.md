@@ -14,8 +14,8 @@ Welcome to the Developer Guideline of the `AMR` R package. This guideline explai
   * [Update the microbial taxonomy](#update-the-microbial-taxonomy)
   * [Update the antimicrobial agents](#update-the-antimicrobial-agents)
 * [Other](#other)
-  * [Reproducibility scripts](reproducibility-scripts)
-  * [S3 extensions](s3-extensions)
+  * [Reproducibility scripts](#reproducibility-scripts)
+  * [S3 extensions](#s3-extensions)
 
 
 # Introduction
