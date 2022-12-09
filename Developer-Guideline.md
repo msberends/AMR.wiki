@@ -232,6 +232,8 @@ Additionally, the `AMR` package contains 5 classes that are used internally and 
 
 The `AMR` package also extends foreign packages, by providing S3 classes for functions of those packages. Usually, these functions have to be imported but since the AMR package is designed to independent of any other package, the S3 extensions are loaded *after* the `AMR` package is loaded, as defined in [`R/zzz.R`](https://github.com/msberends/AMR/blob/main/R/zzz.R). The most important benefit is that even if those foreign do not exist anymore, the `AMR` package will work the exact same way without CRAN complaining about incompatible support. This greatly improves durability of our package.
 
+Currently extended packages are [`cleaner`](https://cran.r-project.org/package=cleaner), [`ggplot2`](https://cran.r-project.org/package=ggplot2), [`pillar`](https://cran.r-project.org/package=pillar), [`skimr`](https://cran.r-project.org/package=skimr), and [`vctrs`](https://cran.r-project.org/package=vctrs). These are for that reason also in the `Enhances` field of the [`DESCRIPTION` file](https://github.com/msberends/AMR/blob/main/DESCRIPTION).
+
 | Foreign package | Foreign package function | Additional (input) class | Defined for class     | Defined in                                                                                    |
 |-----------------|--------------------------|--------------------------|-----------------------|-----------------------------------------------------------------------------------------------|
 | `pillar`        | `pillar_shaft()`         |                          | `ab`                  | [`R/ab.R`](https://github.com/msberends/AMR/blob/main/R/ab.R)                                 |
