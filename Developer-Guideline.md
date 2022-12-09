@@ -228,6 +228,72 @@ Additionally, the `AMR` package contains 5 classes that are used internally and 
 | `custom_eucast_rules`   | `custom_eucast_rules()`                       | `list`       | `c("custom_eucast_rules", "list")`                                                                               | Concatenating and printing custom EUCAST rules                                  | [`R/custom_eucast_rules.R`](https://github.com/msberends/AMR/blob/main/R/custom_eucast_rules.R)     |
 | `custom_mdro_guideline` | `custom_mdro_guideline()`                     | `list`       | `c("custom_mdro_guideline", "list")`                                                                             | Concatenating and printing custom MDRO rules                                    | [`R/mdro.R`](https://github.com/msberends/AMR/blob/main/R/mdro.R)                                   |
 
+### Support for other packages
+
+The `AMR` package also extends foreign packages, by providing S3 classes for functions of those packages. Usually, these functions have to be imported but since the AMR package is designed to independent of any other package, the S3 extensions are loaded *after* the `AMR` package is loaded, as defined in [`R/zzz.R`](https://github.com/msberends/AMR/blob/main/R/zzz.R). The most important benefit is that even if those foreign do not exist anymore, the `AMR` package will work the exact same way without CRAN complaining about incompatible support. This greatly improves durability of our package.
+
+| Foreign package | Foreign package function | Additional (input) class | Defined for class     | Defined in                                                                                    |
+|-----------------|--------------------------|--------------------------|-----------------------|-----------------------------------------------------------------------------------------------|
+| `pillar`        | `pillar_shaft()`         |                          | `ab`                  | [`R/ab.R`](https://github.com/msberends/AMR/blob/main/R/ab.R)                                 |
+| `pillar`        | `pillar_shaft()`         |                          | `av`                  | [`R/av.R`](https://github.com/msberends/AMR/blob/main/R/av.R)                                 |
+| `pillar`        | `pillar_shaft()`         |                          | `mo`                  | [`R/mo.R`](https://github.com/msberends/AMR/blob/main/R/mo.R)                                 |
+| `pillar`        | `pillar_shaft()`         |                          | `rsi`                 | [`R/rsi.R`](https://github.com/msberends/AMR/blob/main/R/rsi.R)                               |
+| `pillar`        | `pillar_shaft()`         |                          | `mic`                 | [`R/mic.R`](https://github.com/msberends/AMR/blob/main/R/mic.R)                               |
+| `pillar`        | `pillar_shaft()`         |                          | `disk`                | [`R/disk.R`](https://github.com/msberends/AMR/blob/main/R/disk.R)                             |
+| `pillar`        | `type_sum()`             |                          | `ab`                  | [`R/ab.R`](https://github.com/msberends/AMR/blob/main/R/ab.R)                                 |
+| `pillar`        | `type_sum()`             |                          | `av`                  | [`R/av.R`](https://github.com/msberends/AMR/blob/main/R/av.R)                                 |
+| `pillar`        | `type_sum()`             |                          | `mo`                  | [`R/mo.R`](https://github.com/msberends/AMR/blob/main/R/mo.R)                                 |
+| `pillar`        | `type_sum()`             |                          | `rsi`                 | [`R/rsi.R`](https://github.com/msberends/AMR/blob/main/R/rsi.R)                               |
+| `pillar`        | `type_sum()`             |                          | `mic`                 | [`R/mic.R`](https://github.com/msberends/AMR/blob/main/R/mic.R)                               |
+| `pillar`        | `type_sum()`             |                          | `disk`                | [`R/disk.R`](https://github.com/msberends/AMR/blob/main/R/disk.R)                             |
+| `cleaner`       | `freq()`                 |                          | `mo`                  | [`R/mo.R`](https://github.com/msberends/AMR/blob/main/R/mo.R)                                 |
+| `cleaner`       | `freq()`                 |                          | `rsi`                 | [`R/rsi.R`](https://github.com/msberends/AMR/blob/main/R/rsi.R)                               |
+| `skimr`         | `get_skimmers()`         |                          | `mo`                  | [`R/mo.R`](https://github.com/msberends/AMR/blob/main/R/mo.R)                                 |
+| `skimr`         | `get_skimmers()`         |                          | `rsi`                 | [`R/rsi.R`](https://github.com/msberends/AMR/blob/main/R/rsi.R)                               |
+| `skimr`         | `get_skimmers()`         |                          | `mic`                 | [`R/mic.R`](https://github.com/msberends/AMR/blob/main/R/mic.R)                               |
+| `skimr`         | `get_skimmers()`         |                          | `disk`                | [`R/disk.R`](https://github.com/msberends/AMR/blob/main/R/disk.R)                             |
+| `ggplot2`       | `autoplot()`             |                          | `rsi`                 | [`R/rsi.R`](https://github.com/msberends/AMR/blob/main/R/rsi.R)                               |
+| `ggplot2`       | `autoplot()`             |                          | `mic`                 | [`R/mic.R`](https://github.com/msberends/AMR/blob/main/R/mic.R)                               |
+| `ggplot2`       | `autoplot()`             |                          | `disk`                | [`R/disk.R`](https://github.com/msberends/AMR/blob/main/R/disk.R)                             |
+| `ggplot2`       | `autoplot()`             |                          | `resistance_predict`  | [`R/resistance_predict.R`](https://github.com/msberends/AMR/blob/main/R/resistance_predict.R) |
+| `ggplot2`       | `fortify()`              |                          | `rsi`                 | [`R/rsi.R`](https://github.com/msberends/AMR/blob/main/R/rsi.R)                               |
+| `ggplot2`       | `fortify()`              |                          | `mic`                 | [`R/mic.R`](https://github.com/msberends/AMR/blob/main/R/mic.R)                               |
+| `ggplot2`       | `fortify()`              |                          | `disk`                | [`R/disk.R`](https://github.com/msberends/AMR/blob/main/R/disk.R)                             |
+| `vctrs`         | `vec_ptype2()`           | `character`              | `ab_selector`         | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_ptype2()`           | `ab_selector`            | `character`           | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_cast()`             | `character`              | `ab_selector`         | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_ptype2()`           | `logical`                | `ab_selector_any_all` | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_ptype2()`           | `ab_selector_any_all`    | `logical`             | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_cast()`             | `logical`                | `ab_selector_any_all` | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_ptype2()`           | `character`              | `ab`                  | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_ptype2()`           | `ab`                     | `character`           | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_cast()`             | `character`              | `ab`                  | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_cast()`             | `ab`                     | `character`           | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_ptype2()`           | `character`              | `av`                  | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_ptype2()`           | `av`                     | `character`           | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_cast()`             | `character`              | `av`                  | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_cast()`             | `av`                     | `character`           | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_ptype2()`           | `character`              | `mo`                  | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_ptype2()`           | `mo`                     | `character`           | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_cast()`             | `character`              | `mo`                  | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_cast()`             | `mo`                     | `character`           | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_ptype2()`           | `integer`                | `disk`                | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_ptype2()`           | `disk`                   | `integer`             | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_cast()`             | `integer`                | `disk`                | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_cast()`             | `disk`                   | `integer`             | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_cast()`             | `double`                 | `disk`                | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_cast()`             | `disk`                   | `double`              | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_cast()`             | `character`              | `disk`                | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_cast()`             | `disk`                   | `character`           | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_cast()`             | `character`              | `mic`                 | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_cast()`             | `double`                 | `mic`                 | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_cast()`             | `mic`                    | `character`           | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_cast()`             | `mic`                    | `double`              | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_math()`             |                          | `mic`                 | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_ptype2()`           | `character`              | `rsi`                 | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_ptype2()`           | `rsi`                    | `character`           | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_cast()`             | `character`              | `rsi`                 | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_cast()`             | `rsi`                    | `character`           | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
 
 ----
 
