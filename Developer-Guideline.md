@@ -66,6 +66,14 @@ git commit -am "test commit"
 #  3 files changed, 3 insertions(+), 4 deletions(-)
 ```
 
+This can be circumvented by adding `--no-verify` or its shortcut `-n`. This is useful for releasing new versions, since otherwise the version number in `DESCRIPTION` and `NEWS.md` would become overwritten.
+
+```bash
+git commit -am "my message" --no-verify
+# or:
+git commit -amn "my message"
+```
+
 ## GitHub Actions: website generation
 
 The website (https://msberends.github.io/AMR) will be generated automatically if changes are pushed to the `main` branch. This is done using GitHub Actions, and the workflow file can be found here: [`.github/workflows/website.yaml`](https://github.com/msberends/AMR/blob/main/.github/workflows/website.yaml). The website generation will be done in the latest Ubuntu LTS version and the current release version of R. 
