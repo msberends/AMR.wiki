@@ -48,6 +48,12 @@ This repository provides automated semantic versioning and R documentation updat
 git config --local core.hooksPath ".github/prehooks"
 ```
 
+To circumvent using the prehook, you can use the `—-noverify` option, which can als be set as an alias:
+
+```bash
+git config --local alias.commit2 'commit --no-verify'
+```
+
 Now, when using `git commit`:
 
 ```bash
@@ -66,12 +72,12 @@ git commit -am "test commit"
 #  3 files changed, 3 insertions(+), 4 deletions(-)
 ```
 
-This can be circumvented by adding `--no-verify` or its shortcut `-n`. This is useful for releasing new versions, since otherwise the version number in `DESCRIPTION` and `NEWS.md` would become overwritten.
+Using the `commit2` alias is useful for releasing new versions, since otherwise the version number in `DESCRIPTION` and `NEWS.md` would become overwritten.
 
 ```bash
-git commit -am "my message" --no-verify
-# or:
-git commit -amn "my message"
+git commit -am "my message, with prehook" --no-verify
+# vs:
+git commit2 -am "my message, without prehook"
 ```
 
 ## GitHub Actions: website generation
