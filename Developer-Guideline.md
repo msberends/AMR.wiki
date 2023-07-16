@@ -79,8 +79,8 @@ git commit -am "my message, with prehook"
 # vs:
 git commit2 -am "my message, without prehook"
 # also works:
-git commit2 --no-verify -am "my message, without prehook"
-git commit2 -amn "my message, without prehook"
+git commit --no-verify -am "my message, without prehook"
+git commit -amn "my message, without prehook"
 ```
 
 ## GitHub Actions: website generation
