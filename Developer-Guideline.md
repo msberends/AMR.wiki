@@ -42,7 +42,9 @@ This repository uses Git hooks to support automated generation of R documentatio
 
 All updates to the repository should be done locally using `git commit` (or RStudio) and not the GitHub website, since local commands allow the use of our predefined pre-commit Git hook.
 
-This repository provides automated semantic versioning and R documentation updates by using a pre-commit Git hook. When using `git commit`, a script will be run to increase the version number, update the date and R documentation. **Note:** This only works on Unix systems, such as macOS and Linux. To set this up, run this command when working locally in the repository:
+This repository provides automated semantic versioning and R documentation updates by using a pre-commit Git hook. When using `git commit`, a script will be run to increase the version number, update the date and R documentation. **Note:** This only works on Unix systems, such as macOS and Linux. 
+
+To set this up, run this command once when working locally in the repository:
 
 ```bash
 git config --local core.hooksPath ".github/prehooks"
@@ -66,21 +68,14 @@ git commit -am "test commit"
 #  3 files changed, 3 insertions(+), 4 deletions(-)
 ```
 
-To circumvent using the prehook, you can use the `—-no-verify` option, which can als be set as an alias:
+To circumvent using the prehook, you can use the `—-no-verify` or `-n` option. This is useful for releasing new versions, since otherwise the version number in `DESCRIPTION` and `NEWS.md` would become overwritten.
 
 ```bash
-git config --local alias.commit2 'commit --no-verify'
-```
-
-Using the `commit2` alias is useful for releasing new versions, since otherwise the version number in `DESCRIPTION` and `NEWS.md` would become overwritten.
-
-```bash
-git commit -am "my message, with prehook"
+git commit -am  "my message, with prehook"
 # vs:
-git commit2 -am "my message, without prehook"
+git commit -amn "my message, without prehook"
 # also works:
 git commit --no-verify -am "my message, without prehook"
-git commit -amn "my message, without prehook"
 ```
 
 ## GitHub Actions: website generation
