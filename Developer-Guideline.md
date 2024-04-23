@@ -38,11 +38,11 @@ The full legal text is included on this repository [here](https://github.com/msb
 
 This repository uses Git hooks to support automated generation of R documentation, automated semantic software versioning, and automated export of our data sets for other software (MS Excel, SPSS, SAS, Stata, Apache Parquet, Apache Feather).
 
-### Pre-commit Git hook
+### Pre-commit checks in `git`
 
-All updates to the repository should be done locally using `git commit` (or RStudio) and not the GitHub website, since local commands allow the use of our predefined pre-commit Git hook.
+All updates to the repository should be done locally using `git commit` (or RStudio) and not the GitHub website, since local commands allow the use of our predefined pre-commit checks in `git`, namely automated semantic versioning and R documentation updates.
 
-This repository provides automated semantic versioning and R documentation updates by using a pre-commit Git hook. When using `git commit`, a script will be run to increase the version number, update the date and R documentation. **Note:** This only works on Unix systems, such as macOS and Linux. 
+When using `git commit`, a script will be run to increase the version number, update the date and R documentation. **Note:** This only works on Unix systems, such as macOS and Linux. 
 
 To set this up, run this command once when working locally in the repository:
 
@@ -54,7 +54,7 @@ Now, when using `git commit`:
 
 ```bash
 git commit -am "test commit"
-# Running pre-commit hook...
+# Running pre-commit checks...
 # >>  Updating R documentation...
 # >>  done.
 # >>  
@@ -68,15 +68,23 @@ git commit -am "test commit"
 #  3 files changed, 3 insertions(+), 4 deletions(-)
 ```
 
-To circumvent using the prehook, you can use the `—-no-verify` or `-n` option. This is useful for releasing new versions, since otherwise the version number in `DESCRIPTION` and `NEWS.md` would become overwritten.
+To circumvent using the checks, you can use `—-no-verify` (or `-n` for short) with `git commit`, or add the text `"(no-check)"`, `"(no-checks)"`, or `"(no-verify)"` to the commit message. This is useful for releasing new versions, since otherwise the version number in `DESCRIPTION` and `NEWS.md` would become overwritten.
 
 ```bash
-git commit -am  "my message, with prehook"
-# vs:
-git commit -amn "my message, without prehook"
-# also works:
-git commit --no-verify -am "my message, without prehook"
+# add checks:
+git commit -am  "my message, with checks"
+# skip checks:
+git commit -amn "my message, without checks"
+git commit --no-verify -am "my message, without checks"
+
+# add checks:
+git commit -am  "small website fix"
+# skip checks:
+git commit -am  "small website fix (no-checks)"
+git commit -amn  "small website fix"
 ```
+
+In RStudio, where the `git commit` command runs in the background, it is the most convenient way to add `"(no-checks)"` to the commit message.
 
 ## GitHub Actions: website generation
 
