@@ -177,6 +177,8 @@ The package contains two data sets for antimicrobial agents: `antibiotics` and `
 
 ### Antibiotics
 
+The antiviral agents are stored in the data set `antibiotics.R `. To update this data set, follow the instructions in [`data-raw/reproduction_of_antibiotics.R`](https://github.com/msberends/AMR/blob/main/data-raw/reproduction_of_antibiotics.R). This script is not fully automated and requires some manual work. The parts to update DDDs and ATC codes are fully automated, though.
+
 ### Antivirals
 
 The antiviral agents are stored in the data set `antivirals`. To update this data set, follow the instructions in [`data-raw/reproduction_of_antivirals.R`](https://github.com/msberends/AMR/blob/main/data-raw/reproduction_of_antivirals.R). This script is fully automated.
@@ -191,7 +193,7 @@ The [`data-raw`](https://github.com/msberends/AMR/tree/main/data-raw) folder con
 
 The `AMR` package supports extensive S3 support using self-defined data types, also with support for other packages. Read about the S3 object system of R in the [free *Advanced R* book](http://adv-r.had.co.nz/S3.html) by Hadley Wickham.
 
-In short, S3 allows to add new data types (called a *class*) to a package, to extend on e.g. `character` and `Date`. To add a new class `labnumber` as an extension of `character`, the basis works like this:
+In short, S3 allows to add new data types (called a *class*) to a package, to extend on e.g. `character` and `Date`. To add a new class `labnumber` as an extension of `double`, the basis works like this:
 
 ```r
 x <- c(20220001, 20220002, 20220003)
