@@ -118,7 +118,7 @@ This process is also covered when committing a change, since [`data-raw/_pre_com
 After updating these guidelines, be sure to add the new version numbers to [`R/aa_globals.R`](https://github.com/msberends/AMR/blob/main/R/aa_globals.R).
 
 ### Clinical breakpoints
-The clinical breakpoints from EUCAST and CLSI are stored in the data set `rsi_translation`. To update this data set to include the latest guidelines, follow the instructions in [`data-raw/reproduction_of_rsi_translation.R`](https://github.com/msberends/AMR/blob/main/data-raw/reproduction_of_rsi_translation.R). There is no need to update the documentation manually, all values in the documentation that refer to the `rsi_translation` data set are parametrised (such as the names of included guidelines). Running `devtools::document()` will do fine, though this is also part of [the pre-commit hook](#pre-commit-git-hook).
+The clinical breakpoints from EUCAST and CLSI are stored in the data set `clinical_breakpoints`. To update this data set to include the latest guidelines, follow the instructions in [`data-raw/reproduction_of_clinical_breakpoints.R`](https://github.com/msberends/AMR/blob/main/data-raw/reproduction_of_clinical_breakpoints.R). There is no need to update the documentation manually, all values in the documentation that refer to the `clinical_breakpoints` data set are parametrised (such as the names of included guidelines). Running `devtools::document()` will do fine, though this is also part of [the pre-commit hook](#pre-commit-git-hook).
 
 This script will incorporate the last 10 years of the CLSI and the EUCAST guidelines.
 
@@ -127,14 +127,14 @@ Be sure to do some checks with the original e.g. EUCAST files to check if everyt
 ```r
 test_mics <- as.mic(c(0.256, 0.5, 1, 2, 4, 8, 16, 32, 64))
 
-as.rsi(test_mics, mo = "Escherichia coli", ab = "ciprofloxacin", guideline = "EUCAST")
-as.rsi(test_mics, mo = "Escherichia coli", ab = "ciprofloxacin", guideline = "CLSI")
+as.sir(test_mics, mo = "Escherichia coli", ab = "ciprofloxacin", guideline = "EUCAST")
+as.sir(test_mics, mo = "Escherichia coli", ab = "ciprofloxacin", guideline = "CLSI")
 
-as.rsi(test_mics, mo = "Pseudomonas aeruginosa", ab = "ciprofloxacin", guideline = "EUCAST")
-as.rsi(test_mics, mo = "Pseudomonas aeruginosa", ab = "ciprofloxacin", guideline = "CLSI")
+as.sir(test_mics, mo = "Pseudomonas aeruginosa", ab = "ciprofloxacin", guideline = "EUCAST")
+as.sir(test_mics, mo = "Pseudomonas aeruginosa", ab = "ciprofloxacin", guideline = "CLSI")
 
-as.rsi(test_mics, mo = "Streptococcus pneumoniae", ab = "amoxicillin", guideline = "EUCAST")
-as.rsi(test_mics, mo = "Streptococcus pneumoniae", ab = "amoxicillin", guideline = "CLSI")
+as.sir(test_mics, mo = "Streptococcus pneumoniae", ab = "amoxicillin", guideline = "EUCAST")
+as.sir(test_mics, mo = "Streptococcus pneumoniae", ab = "amoxicillin", guideline = "CLSI")
 ```
 
 ### EUCAST Inferred resistance / susceptibility
@@ -231,7 +231,7 @@ The `AMR` package contains 6 new classes (data types) using S3 extensions that u
 | `disk`  | `as.disk()`  | `integer`    | `c("disk", "integer")`          | Cleaning of disk diffusion values, and printing, assigning, extracting them                                                                                | [`R/disk.R`](https://github.com/msberends/AMR/blob/main/R/disk.R)      |
 | `mic`   | `as.mic()`   | `factor`     | `c("mic", "ordered", "factor")` | Cleaning of MIC values, using mathematical operators with them (over 80 extensions, such as `>`, `mean`, `log2`), and printing, assigning, extracting them | [`R/mic.R`](https://github.com/msberends/AMR/blob/main/R/mic.R)        |
 | `mo`    | `as.mo()`    | `character`  | `c("mo", "character")`          | Cleaning of microbial codes and names, and printing, assigning, extracting them                                                                            | [`R/mo.R`](https://github.com/msberends/AMR/blob/main/R/mo.R)          |
-| `rsi`   | `as.rsi()`   | `factor`     | `c("rsi", "ordered", "factor")` | Cleaning of RSI values, and printing, assigning, extracting them                                                                                           | [`R/rsi.R`](https://github.com/msberends/AMR/blob/main/R/rsi.R)        |
+| `sir`   | `as.sir()`   | `factor`     | `c("sir", "ordered", "factor")` | Interpreting and cleaning to SIR values, and printing, assigning, extracting them                                                                                           | [`R/sir.R`](https://github.com/msberends/AMR/blob/main/R/sir.R)        |
 
 
 ### Non-user visible classes
@@ -257,26 +257,26 @@ Currently extended packages are [`cleaner`](https://cran.r-project.org/package=c
 | `pillar`        | `pillar_shaft()`         |                          | `ab`                  | [`R/ab.R`](https://github.com/msberends/AMR/blob/main/R/ab.R)                                 |
 | `pillar`        | `pillar_shaft()`         |                          | `av`                  | [`R/av.R`](https://github.com/msberends/AMR/blob/main/R/av.R)                                 |
 | `pillar`        | `pillar_shaft()`         |                          | `mo`                  | [`R/mo.R`](https://github.com/msberends/AMR/blob/main/R/mo.R)                                 |
-| `pillar`        | `pillar_shaft()`         |                          | `rsi`                 | [`R/rsi.R`](https://github.com/msberends/AMR/blob/main/R/rsi.R)                               |
+| `pillar`        | `pillar_shaft()`         |                          | `sir`                 | [`R/sir.R`](https://github.com/msberends/AMR/blob/main/R/sir.R)                               |
 | `pillar`        | `pillar_shaft()`         |                          | `mic`                 | [`R/mic.R`](https://github.com/msberends/AMR/blob/main/R/mic.R)                               |
 | `pillar`        | `pillar_shaft()`         |                          | `disk`                | [`R/disk.R`](https://github.com/msberends/AMR/blob/main/R/disk.R)                             |
 | `pillar`        | `type_sum()`             |                          | `ab`                  | [`R/ab.R`](https://github.com/msberends/AMR/blob/main/R/ab.R)                                 |
 | `pillar`        | `type_sum()`             |                          | `av`                  | [`R/av.R`](https://github.com/msberends/AMR/blob/main/R/av.R)                                 |
 | `pillar`        | `type_sum()`             |                          | `mo`                  | [`R/mo.R`](https://github.com/msberends/AMR/blob/main/R/mo.R)                                 |
-| `pillar`        | `type_sum()`             |                          | `rsi`                 | [`R/rsi.R`](https://github.com/msberends/AMR/blob/main/R/rsi.R)                               |
+| `pillar`        | `type_sum()`             |                          | `sir`                 | [`R/sir.R`](https://github.com/msberends/AMR/blob/main/R/sir.R)                               |
 | `pillar`        | `type_sum()`             |                          | `mic`                 | [`R/mic.R`](https://github.com/msberends/AMR/blob/main/R/mic.R)                               |
 | `pillar`        | `type_sum()`             |                          | `disk`                | [`R/disk.R`](https://github.com/msberends/AMR/blob/main/R/disk.R)                             |
 | `cleaner`       | `freq()`                 |                          | `mo`                  | [`R/mo.R`](https://github.com/msberends/AMR/blob/main/R/mo.R)                                 |
-| `cleaner`       | `freq()`                 |                          | `rsi`                 | [`R/rsi.R`](https://github.com/msberends/AMR/blob/main/R/rsi.R)                               |
+| `cleaner`       | `freq()`                 |                          | `sir`                 | [`R/sir.R`](https://github.com/msberends/AMR/blob/main/R/sir.R)                               |
 | `skimr`         | `get_skimmers()`         |                          | `mo`                  | [`R/mo.R`](https://github.com/msberends/AMR/blob/main/R/mo.R)                                 |
-| `skimr`         | `get_skimmers()`         |                          | `rsi`                 | [`R/rsi.R`](https://github.com/msberends/AMR/blob/main/R/rsi.R)                               |
+| `skimr`         | `get_skimmers()`         |                          | `sir`                 | [`R/sir.R`](https://github.com/msberends/AMR/blob/main/R/sir.R)                               |
 | `skimr`         | `get_skimmers()`         |                          | `mic`                 | [`R/mic.R`](https://github.com/msberends/AMR/blob/main/R/mic.R)                               |
 | `skimr`         | `get_skimmers()`         |                          | `disk`                | [`R/disk.R`](https://github.com/msberends/AMR/blob/main/R/disk.R)                             |
-| `ggplot2`       | `autoplot()`             |                          | `rsi`                 | [`R/rsi.R`](https://github.com/msberends/AMR/blob/main/R/rsi.R)                               |
+| `ggplot2`       | `autoplot()`             |                          | `sir`                 | [`R/sir.R`](https://github.com/msberends/AMR/blob/main/R/sir.R)                               |
 | `ggplot2`       | `autoplot()`             |                          | `mic`                 | [`R/mic.R`](https://github.com/msberends/AMR/blob/main/R/mic.R)                               |
 | `ggplot2`       | `autoplot()`             |                          | `disk`                | [`R/disk.R`](https://github.com/msberends/AMR/blob/main/R/disk.R)                             |
 | `ggplot2`       | `autoplot()`             |                          | `resistance_predict`  | [`R/resistance_predict.R`](https://github.com/msberends/AMR/blob/main/R/resistance_predict.R) |
-| `ggplot2`       | `fortify()`              |                          | `rsi`                 | [`R/rsi.R`](https://github.com/msberends/AMR/blob/main/R/rsi.R)                               |
+| `ggplot2`       | `fortify()`              |                          | `sir`                 | [`R/sir.R`](https://github.com/msberends/AMR/blob/main/R/sir.R)                               |
 | `ggplot2`       | `fortify()`              |                          | `mic`                 | [`R/mic.R`](https://github.com/msberends/AMR/blob/main/R/mic.R)                               |
 | `ggplot2`       | `fortify()`              |                          | `disk`                | [`R/disk.R`](https://github.com/msberends/AMR/blob/main/R/disk.R)                             |
 | `vctrs`         | `vec_ptype2()`           | `character`              | `ab_selector`         | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
@@ -310,10 +310,10 @@ Currently extended packages are [`cleaner`](https://cran.r-project.org/package=c
 | `vctrs`         | `vec_cast()`             | `mic`                    | `character`           | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
 | `vctrs`         | `vec_cast()`             | `mic`                    | `double`              | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
 | `vctrs`         | `vec_math()`             |                          | `mic`                 | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
-| `vctrs`         | `vec_ptype2()`           | `character`              | `rsi`                 | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
-| `vctrs`         | `vec_ptype2()`           | `rsi`                    | `character`           | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
-| `vctrs`         | `vec_cast()`             | `character`              | `rsi`                 | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
-| `vctrs`         | `vec_cast()`             | `rsi`                    | `character`           | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_ptype2()`           | `character`              | `sir`                 | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_ptype2()`           | `sir`                    | `character`           | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_cast()`             | `character`              | `sir`                 | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
+| `vctrs`         | `vec_cast()`             | `sir`                    | `character`           | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
 
 ----
 
