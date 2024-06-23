@@ -40,7 +40,7 @@ This repository uses Git hooks to support automated generation of R documentatio
 
 ### Pre-commit checks in `git`
 
-All updates to the repository should be done locally using `git commit` (or RStudio) and not the GitHub website, since local commands allow the use of our predefined pre-commit checks in `git`, namely automated semantic versioning and R documentation updates.
+All updates to the repository should be done locally using `git commit` (or RStudio) and not the GitHub website, since local commands allow the use of our `git` prehooks, allowing automated semantic versioning and R documentation updates.
 
 When using `git commit`, a script will be run to increase the version number, update the date and R documentation. **Note:** This only works on Unix systems, such as macOS and Linux. 
 
@@ -54,7 +54,7 @@ Now, when using `git commit`:
 
 ```bash
 git commit -am "test commit"
-# Running pre-commit checks...
+# Running prehook...
 # >>  Updating R documentation...
 # >>  done.
 # >>  
@@ -64,27 +64,23 @@ git commit -am "test commit"
 # >>  - updated DESCRIPTION
 # >>  - updated NEWS.md
 # >>  
-# [main 300b93e] test commit
+# [main 300b93e] (v1.8.1.9027) test commit
 #  3 files changed, 3 insertions(+), 4 deletions(-)
 ```
 
-To circumvent using the checks, you can use `—-no-verify` (or `-n` for short) with `git commit`, or add the text `"(no-check)"`, `"(no-checks)"`, or `"(no-verify)"` to the commit message. This is useful for releasing new versions, since otherwise the version number in `DESCRIPTION` and `NEWS.md` would become overwritten.
+To circumvent using the checks, you can use the argument `—-no-verify` (or `-n` for short) with `git commit`, or add the text `"no-check"` or `"no-verify"` to the commit message. This is useful for releasing new versions, since otherwise the version number in `DESCRIPTION` and `NEWS.md` would become overwritten.
 
 ```bash
-# add checks:
-git commit -am  "my message, with checks"
-# skip checks:
-git commit -amn "my message, without checks"
-git commit --no-verify -am "my message, without checks"
-
 # add checks:
 git commit -am  "small website fix"
 # skip checks:
 git commit -am  "small website fix (no-checks)"
+git commit -am  "small website fix (no-verify)"
 git commit -amn  "small website fix"
+git commit --no-verify -am "small website fix"
 ```
 
-In RStudio, where the `git commit` command runs in the background, it is the most convenient way to add `"(no-checks)"` to the commit message.
+In RStudio, where the `git commit` command runs in the background, it is the most convenient way to add `"no-checks"` to the commit message.
 
 ## GitHub Actions: website generation
 
