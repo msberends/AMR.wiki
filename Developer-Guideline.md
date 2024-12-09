@@ -76,7 +76,7 @@ git commit -am  "small website fix"
 # skip checks:
 git commit -am  "small website fix (no-checks)"
 git commit -am  "small website fix (no-verify)"
-git commit -amn  "small website fix"
+git commit -anm  "small website fix" # be sure to add 'm' last 
 git commit --no-verify -am "small website fix"
 ```
 
@@ -319,4 +319,4 @@ Currently extended packages are [`cleaner`](https://cran.r-project.org/package=c
 
 **Badge for sharing anywhere:**
 
-<a href="https://msberends.github.io/AMR/"><img src="https://msberends.github.io/AMR/AMR_intro.png" align="center"></a>
+<a href="https://msberends.github.io/AMR/"><img src="https://github.com/msberends/AMR/blob/main/data-raw/AMR%20intro.jpg" align="center"></a>
