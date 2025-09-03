@@ -315,8 +315,4 @@ Currently extended packages are [`cleaner`](https://cran.r-project.org/package=c
 | `vctrs`         | `vec_cast()`             | `character`              | `sir`                 | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
 | `vctrs`         | `vec_cast()`             | `sir`                    | `character`           | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
 
-----
 
-**Badge for sharing anywhere:**
-
-<a href="https://msberends.github.io/AMR/"><img src="https://github.com/msberends/AMR/blob/main/data-raw/AMR%20intro.jpg" align="center"></a>
