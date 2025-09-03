@@ -118,7 +118,7 @@ This process is also covered when committing a change, since [`data-raw/_pre_com
 After updating these guidelines, be sure to add the new version numbers to [`R/aa_globals.R`](https://github.com/msberends/AMR/blob/main/R/aa_globals.R).
 
 ### Clinical breakpoints
-The clinical breakpoints from EUCAST and CLSI are stored in the data set `clinical_breakpoints`. To update this data set to include the latest guidelines, follow the instructions in [`data-raw/reproduction_of_clinical_breakpoints.R`](https://github.com/msberends/AMR/blob/main/data-raw/reproduction_of_clinical_breakpoints.R). There is no need to update the documentation manually, all values in the documentation that refer to the `clinical_breakpoints` data set are parametrised (such as the names of included guidelines). Running `devtools::document()` will do fine, though this is also part of [the pre-commit hook](#pre-commit-git-hook).
+The clinical breakpoints from EUCAST and CLSI are stored in the data set `clinical_breakpoints`. To update this data set to include the latest guidelines, follow the instructions in [`data-raw/reproduction_of_clinical_breakpoints.R`](https://github.com/msberends/AMR/blob/main/data-raw/_reproduction_scripts/reproduction_of_clinical_breakpoints.R). There is no need to update the documentation manually, all values in the documentation that refer to the `clinical_breakpoints` data set are parametrised (such as the names of included guidelines). Running `devtools::document()` will do fine, though this is also part of [the pre-commit hook](#pre-commit-git-hook).
 
 This script will incorporate the last 10 years of the CLSI and the EUCAST guidelines.
 
@@ -149,13 +149,13 @@ Be sure to update the version numbers in [`R/data.R`](https://github.com/msberen
 
 ### EUCAST Dosage guidelines
 
-EUCAST Dosage guidelines are stored in the data set `dosage`. Up to 2022, EUCAST only distributes PDF files with their dosing guidelines. Adobe Acrobat is required to transform them to an Excel file. Follow the instructions in [`data-raw/reproduction_of_dosage.R`](https://github.com/msberends/AMR/blob/main/data-raw/reproduction_of_dosage.R) to automatically update the data set.
+EUCAST Dosage guidelines are stored in the data set `dosage`. Up to 2022, EUCAST only distributes PDF files with their dosing guidelines. Adobe Acrobat is required to transform them to an Excel file. Follow the instructions in [`data-raw/reproduction_of_dosage.R`](https://github.com/msberends/AMR/blob/main/data-raw/_reproduction_scripts/reproduction_of_dosage.R) to automatically update the data set.
 
 Be sure to update the version numbers in [`R/data.R`](https://github.com/msberends/AMR/blob/main/R/data.R) and [`R/aa_globals.R`](https://github.com/msberends/AMR/blob/main/R/aa_globals.R) afterwards.
 
 ## Update the microbial taxonomy
 
-The microbial taxonomy is stored in the data set `microorganisms`. Updating this data set is almost 100% automated and can be done following the instructions in [`data-raw/reproduction_of_microorganisms.R`](https://github.com/msberends/AMR/blob/main/data-raw/reproduction_of_microorganisms.R). Note that it is required to download [the full GBIF data set](https://doi.org/10.15468/39omei), which requires at least 10 GB of RAM to read into R.
+The microbial taxonomy is stored in the data set `microorganisms`. Updating this data set is almost 100% automated and can be done following the instructions in [`data-raw/reproduction_of_microorganisms.R`](https://github.com/msberends/AMR/blob/main/data-raw/_reproduction_scripts/reproduction_of_microorganisms.R). Note that it is required to download [the full GBIF data set](https://doi.org/10.15468/39omei), which requires at least 10 GB of RAM to read into R.
 
 Downloading data from LPSN requires an account. This is free and easy, and can be done [here](https://sso.dsmz.de/auth/realms/DSMZ/login-actions/registration?client_id=api.lpsn&tab_id=MwrE1YFMC-I) (or alternatively, visit https://lpsn.dsmz.de/downloads and click on Register at the bottom of the form).
 
@@ -169,15 +169,15 @@ as.mo("KLEPNE")
 
 ## Update the antimicrobial agents
 
-The package contains two data sets for antimicrobial agents: `antibiotics` and `antivirals`.
+The package contains two data sets for antimicrobial agents: `antimicrobials` and `antivirals`.
 
-### Antibiotics
+### Antimicrobials
 
-The antiviral agents are stored in the data set `antibiotics.R `. To update this data set, follow the instructions in [`data-raw/reproduction_of_antibiotics.R`](https://github.com/msberends/AMR/blob/main/data-raw/reproduction_of_antibiotics.R). This script is not fully automated and requires some manual work. The parts to update DDDs and ATC codes are fully automated, though.
+The antiviral agents are stored in the data set `antimicrobials `. To update this data set, follow the instructions in [`data-raw/reproduction_of_antimicrobials`](https://github.com/msberends/AMR/blob/main/data-raw/_reproduction_scripts/reproduction_of_antimicrobials.R). This script is not fully automated and requires some manual work. The parts to update DDDs and ATC codes are fully automated, though.
 
 ### Antivirals
 
-The antiviral agents are stored in the data set `antivirals`. To update this data set, follow the instructions in [`data-raw/reproduction_of_antivirals.R`](https://github.com/msberends/AMR/blob/main/data-raw/reproduction_of_antivirals.R). This script is fully automated.
+The antiviral agents are stored in the data set `antivirals`. To update this data set, follow the instructions in [`data-raw/reproduction_of_antivirals.R`](https://github.com/msberends/AMR/blob/main/data-raw/_reproduction_scripts/reproduction_of_antivirals.R). This script is fully automated.
 
 # Other
 
@@ -314,5 +314,4 @@ Currently extended packages are [`cleaner`](https://cran.r-project.org/package=c
 | `vctrs`         | `vec_ptype2()`           | `sir`                    | `character`           | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
 | `vctrs`         | `vec_cast()`             | `character`              | `sir`                 | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
 | `vctrs`         | `vec_cast()`             | `sir`                    | `character`           | [`R/vctrs.R`](https://github.com/msberends/AMR/blob/main/R/vctrs.R)                           |
-
 
